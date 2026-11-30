@@ -7,50 +7,87 @@ using Unity.VisualScripting;
 
 public class attackDelegation : NetworkBehaviour
 {
-    [SerializeField]public bool isAttacking;
-    public GameObject source;
-    public float currentTime;
+    
+    
     [NonSerialized] public HashSet<GameObject> playerList = new HashSet<GameObject>();
-    public GameObject Source;
+    
+    public GameObject source;
     
     [SerializeField]public List<attackContext> attackContexts = new List<attackContext>();
 
-    [SerializeField]public attackContext currentContext;
-    
-    
-    //[SerializeField] public attackContext currentContext;
-
-    public void changeContext(int i)
+    //[SerializeField]public attackContext currentContext;
+    public void Start()
     {
-        currentContext = attackContexts[i];
-    }
-    public void performAttack()
-    {
-        currentTime = 0;
-        currentContext.attackCountTemp++;
-        foreach (GameObject attack in currentContext.listOfAttacks)
+        foreach (attackContext i in attackContexts)
         {
-            attack.SetActive(true);
+            foreach(GameObject j in i.listOfAttacks)
+            {
+                j.GetComponent<attackMod>().c = i;
+            }
         }
-
-        isAttacking = true;
-        
+    }
+    public bool checkAllActiveAttacks()
+    {
+        for (int i = 0; i<attackContexts.Count; i++)
+        {
+            if(isAttackActive(i)) return true;
+        }
+        return false;
+    }
+    public void Attack(int i)
+    {
+        attackContexts[i].performAttack();
+    }
+    public void Cancel(int i)
+    {
+        attackContexts[i].cancelAttack();
+    }
+    public float AttackRange(int i)
+    {
+        return attackContexts[i].attackAbSRange;
+    }
+    public bool isAttackActive(int i)
+    {
+        return attackContexts[i].isAttacking;
     }
     
-    public void checkAttack()
-    {
-        isAttacking = currentContext.attackMarker.activeInHierarchy;
-        currentTime += Time.deltaTime;
-        
-    }
-    [System.Serializable]
+
+    
+    
+    
+    
+    [Serializable]
     public class attackContext
     {
+        public attackDelegation f;
+        public float currentTime;
         public GameObject attackMarker;
-        public int attackCount;
-        public int attackCountTemp;
         public float attackAbSRange;
         public List<GameObject> listOfAttacks;
+        public bool isAttacking;
+        public void performAttack()
+        {
+            currentTime = 0;
+            foreach (GameObject attack in listOfAttacks)
+            {
+                attack.SetActive(true);
+            }
+            isAttacking = true;
+            while (isAttacking)
+            {
+                isAttacking = attackMarker.activeInHierarchy;
+                currentTime += Time.deltaTime;
+            }
+        }
+        public void cancelAttack()
+        {
+            foreach (GameObject attack in listOfAttacks)
+            {
+                attack.SetActive(false);
+            }
+            isAttacking = false;
+            
+        }
     }
     
     

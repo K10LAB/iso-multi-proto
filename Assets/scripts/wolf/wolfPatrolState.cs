@@ -28,7 +28,7 @@ public class WolfPatrolState : wolfBaseState
     public void patrolSetPostion()
     {
         if (!navAgent.pathPending && navAgent.remainingDistance <= 0.11f)
-        {
+        { 
             if (currentPositionPoints > 0 && currentPositionPoints!=patrolPositions+1)
             {
                 Vector2 randomOffset = Random.insideUnitCircle * patrolRadius;

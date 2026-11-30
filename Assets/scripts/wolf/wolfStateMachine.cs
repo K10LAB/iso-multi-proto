@@ -116,7 +116,7 @@ public class wolfStateMachine : StateManagerM<wolfStateMachine.wolfStates>
         states.Add(wolfStates.Patrol, new WolfPatrolState(this, wolfStates.Patrol));
         states.Add(wolfStates.Chase, new wolfChaseState(this, wolfStates.Chase));
         states.Add(wolfStates.Attack, new wolfAttackState(this, wolfStates.Attack));
-        attackD.changeContext(0);
+        
     }
     public void playerListAdd(Collider2D other)
     {

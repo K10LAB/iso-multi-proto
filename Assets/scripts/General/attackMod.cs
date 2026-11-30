@@ -2,71 +2,150 @@ using UnityEngine;
 using Unity.Netcode;
 using UnityEngine.Events;
 using Unity.VisualScripting;
-using System;
+
 using UnityEngine.UI;
+using Unity.Jobs;
+using UnityEngine.UIElements;
 
 [System.Serializable]
 public class attackMod : NetworkBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     
-    public attackDelegation c;
+    public attackDelegation.attackContext c;
+
     public float timeBeforeAttack;
     public float timeBeforeTelegraph;
+    public float trackingTime;
     
     public GameObject playerFocus;
+    public GameObject attackProj;
 
     //[SerializeField] public GameObject visTell;
     public SpriteRenderer visMask;
     public SpriteRenderer visSprite;
-    public Sprite teleSprite;
-    public bool isAoe;
+    //public Sprite teleSprite;
 
-    public float trackingTime;
+    //public Vector2 spawnPoint;
+
     public float trackSpeed;
-    public Vector2 spawnPoint;
+    
     public float[] attackIntervals;
     public int currentAttackInt;
-    public GameObject attackProj;
 
-    public GameObject closestPlayer()
+    public enum Shape
     {
-        if(c.playerList.Count !=0){
-            float closeDistance = float.MaxValue;
-            foreach (GameObject player in c.playerList)
-            {
-                float distanceToPlayer = Vector2.Distance(spawnPoint, player.transform.position);
-                if (distanceToPlayer <= closeDistance)
-                {
-                    playerFocus = player;
-                    closeDistance = distanceToPlayer;
-                }
-            }
-        }
-        return playerFocus;
+        Aoe,
+        Melee,
+        Range,
     }
-
-    public float faceDirChange(Vector2 flatDir)
+    public bool spawnAtSourceOrPlayer;
+    public Shape attackShape;
+    
+    public enum Target
     {
-        
-        flatDir -= new Vector2(spawnPoint.x, spawnPoint.y);
-        float mathDir = Mathf.Atan2(flatDir.x, flatDir.y) * Mathf.Rad2Deg;
-        if (mathDir < 0)
+        Cycles,
+        Closest,
+        Farthest,
+        Lowest,
+        Highest,
+    }
+    public Target attackTarget;
+
+   
+    public float spreadSpawn;
+    public void OnEnable()
+    {
+        visSprite.enabled = true;
+        visMask.enabled = true;
+        transform.localRotation = Quaternion.Euler(0, 0, -faceDirChange(playerFocusChange().transform.position));
+        switch (attackShape)
         {
-            return 360f + mathDir;
-        } else return mathDir;
+            case Shape.Aoe:
+            visMask.transform.localScale = Vector2.zero;
+            visMask.transform.localPosition = Vector2.zero;
+            break;
+            case Shape.Melee:
+            visMask.transform.localScale = new Vector2 (1, 1);
+            visMask.transform.localPosition = new Vector2 (0, -1);
+            break;
+            case Shape.Range:
+            visMask.transform.localScale = new Vector2 (1, 0);
+            visMask.transform.localPosition = Vector2.zero;
+            break;
+        }
+        Vector2 spreadOfSpawn = Random.insideUnitCircle * spreadSpawn;
+        if (spawnAtSourceOrPlayer)
+        {
+            transform.localPosition = spreadOfSpawn;
+        }
+        else
+        {
+            transform.position = spreadOfSpawn;
+            transform.position += playerFocus.transform.position;
+        }
+        
+        currentAttackInt = 0;
+        
+        
     }
-    
-    
+
+    public GameObject playerFocusChange()
+    {
+        switch (attackTarget)
+        {
+            case Target.Cycles:
+            break;
+            case Target.Closest:
+            return closestPlayer();
+            case Target.Farthest:
+            break;
+            case Target.Lowest:
+            break;
+        }
+        return null;
+    }
+
+   
+
     public void Update()
     {
         float time = Mathf.Max(0, (c.currentTime-timeBeforeTelegraph)/timeBeforeAttack);
+        if (time >= 1)
+        {
+            gameObject.SetActive(false);
+        }
+        float scaleX = visMask.transform.localScale.x;
+        float scaleY = visMask.transform.localScale.y;
+        visMask.transform.localScale = new Vector2(Mathf.Max(scaleX,time), Mathf.Max(scaleY,time));
+        float posY = visMask.transform.localPosition.y;
+        visMask.transform.localPosition = new Vector2(0, Mathf.Min(0,posY+time));
+        if (time < trackingTime)
+        {
+            if (spawnAtSourceOrPlayer)
+            {
+                transform.rotation = Quaternion.Lerp(transform.rotation, Quaternion.Euler(0, 0, -faceDirChange(playerFocusChange().transform.position)), trackSpeed * Time.deltaTime);
+            } else
+            {
+                transform.position = Vector2.Lerp(transform.position, playerFocusChange().transform.position, trackSpeed * Time.deltaTime);
+            }
+        }
+        
+        
+
+        
+
+
+
+
+
+        /*
         if (time < 1)
         {
-            if (!isAoe)
+            if (false)
             {
                 if(time<trackingTime){
-                    transform.localRotation = Quaternion.Lerp(transform.rotation, Quaternion.Euler(0, 0, -faceDirChange(closestPlayer().transform.position)), trackSpeed * Time.deltaTime);
+                    
                 } 
                 transform.localPosition = transform.localRotation * Vector3.up * (visSprite.transform.localScale.y / 2f);
                 visMask.transform.localPosition = new Vector2(0, time-1);
@@ -82,12 +161,10 @@ public class attackMod : NetworkBehaviour
         {
             visSprite.enabled = false;
             visMask.enabled = false;
-            spawnAttack();
+            //spawnAttack();
         }
-    }
-
-    public void spawnAttack()
-    {
+        public void spawnAttack()
+        {
         if(currentAttackInt == attackIntervals.Length) {
             gameObject.SetActive(false);
             return;
@@ -101,29 +178,50 @@ public class attackMod : NetworkBehaviour
         {
             GameObject g = Instantiate(attackProj, spawnPoint, transform.rotation);
             ProjectileMovement p = g.GetComponent<ProjectileMovement>();
-            p.range = 100f;
-            p.source = c.source;
+            p.range = transform.localScale.y;
+            p.source = c.f.source;
             p.SetProjectileDirection(transform.rotation);
             NetworkObject f = g.GetComponent<NetworkObject>();
             f.Spawn();
             currentAttackInt++;
         }
-        
-        
+        }
+        */
     }
-    public void OnEnable()
+
+    public GameObject closestPlayer()
     {
-        transform.localPosition = Vector2.zero;
-        transform.localRotation = Quaternion.Euler(0, 0, -faceDirChange(closestPlayer().transform.position));
-        visSprite.sprite = teleSprite;
-        visMask.sprite = teleSprite;
-        spawnPoint = transform.position;
-        visSprite.enabled = true;
-        visMask.enabled = true;
-        currentAttackInt = 0;
-        
-        
+        if(c.f.playerList.Count !=0){
+            float closeDistance = float.MaxValue;
+            foreach (GameObject player in c.f.playerList)
+            {
+                float distanceToPlayer = Vector2.Distance(transform.position, player.transform.position);
+                if (distanceToPlayer <= closeDistance)
+                {
+                    playerFocus = player;
+                    closeDistance = distanceToPlayer;
+                }
+            }
+        }
+        return playerFocus;
     }
+
+    public float faceDirChange(Vector2 flatDir)
+    {
+        
+        flatDir -= new Vector2(transform.position.x, transform.position.y);
+        float mathDir = Mathf.Atan2(flatDir.x, flatDir.y) * Mathf.Rad2Deg;
+        if (mathDir < 0)
+        {
+            return 360f + mathDir;
+        } else return mathDir;
+    }
+    
+    
+    
+
+    
+    
 
 
 

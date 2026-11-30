@@ -19,7 +19,7 @@ public class wolfSyncVis : NetworkBehaviour
     public void onDetectionChange(float Old, float New)
     {
 
-        maskDetection.transform.localPosition = new Vector2(0, -2 * (1 - New/100));
+        maskDetection.transform.localPosition = new Vector2(0, -1.5f + 2 * (New/100));
         
         if (New<=0)
         {

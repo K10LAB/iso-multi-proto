@@ -16,19 +16,17 @@ public class wolfAttackState : wolfBaseState
 	
 	public override void EnterState()
 	{
-		
+		attackD.Attack(0);
 	}
 
 	public override void UpdateState()
 	{
 		
-		if (!attackD.isAttacking)
+		if (!attackD.isAttackActive(0))
 		{
-			attackD.performAttack();
 			
 		}
 		
-		attackD.checkAttack();
 		faceDirChange(closestPlayer().transform.position);
 		
 	}
@@ -36,12 +34,12 @@ public class wolfAttackState : wolfBaseState
 	public override wolfStateMachine.wolfStates NextState()
 	{
 		
-		if(attackD.currentContext.attackAbSRange < distCheck() && !attackD.isAttacking) return wolfStateMachine.wolfStates.Chase;
+		if(attackD.AttackRange(0) < distCheck() && !attackD.isAttackActive(0)) return wolfStateMachine.wolfStates.Chase;
 		return stateKey;
 	}
 
 	public override void ExitState()
 	{
-		
+		attackD.Cancel(0);
 	}
 }

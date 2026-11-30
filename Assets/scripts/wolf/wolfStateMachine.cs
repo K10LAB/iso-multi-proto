@@ -173,8 +173,6 @@ public abstract class wolfBaseState : BasedStateM<wolfStateMachine.wolfStates>
         attackD = context.attackD;
         chaseSpeed = context.chaseSpeed;
         
-        
-        
     }
     
 

@@ -16,7 +16,7 @@ public class wolfChaseState : wolfBaseState
 	{
 		if(detectionLevel.Value<=0) return wolfStateMachine.wolfStates.Patrol;
 
-        if(distCheck()<attackD.attackContexts[0].attackAbSRange) return wolfStateMachine.wolfStates.Attack;
+        if(distCheck()<attackD.AttackRange(0)) return wolfStateMachine.wolfStates.Attack;
         
         
 		return stateKey;	

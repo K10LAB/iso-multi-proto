@@ -1794,6 +1794,14 @@ PrefabInstance:
       propertyPath: 'attackContexts.Array.data[0].listOfAttacks.Array.data[0]'
       value: 
       objectReference: {fileID: 2131874806}
+    - target: {fileID: 8698777108870218868, guid: 8cb59e1fc4a432240b3af807229d5b8a, type: 3}
+      propertyPath: timeBeforeAttack
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8698777108870218868, guid: 8cb59e1fc4a432240b3af807229d5b8a, type: 3}
+      propertyPath: timeBeforeTelegraph
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

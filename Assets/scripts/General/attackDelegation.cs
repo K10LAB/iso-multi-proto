@@ -26,34 +26,22 @@ public class attackDelegation : NetworkBehaviour
             }
         }
     }
-    public bool checkAllActiveAttacks()
+    public void Update()
     {
-        for (int i = 0; i<attackContexts.Count; i++)
+        foreach (attackContext i in attackContexts)
         {
-            if(isAttackActive(i)) return true;
+            if (i.isAttacking)
+            {
+                i.currentTime+=Time.deltaTime;
+                foreach(GameObject j in i.listOfAttacks)
+                {
+                    if (j.activeSelf)break;
+                    i.isAttacking = false;
+                }
+            } else i.currentTime = 0;
+            
         }
-        return false;
     }
-    public void Attack(int i)
-    {
-        attackContexts[i].performAttack();
-    }
-    public void Cancel(int i)
-    {
-        attackContexts[i].cancelAttack();
-    }
-    public float AttackRange(int i)
-    {
-        return attackContexts[i].attackAbSRange;
-    }
-    public bool isAttackActive(int i)
-    {
-        return attackContexts[i].isAttacking;
-    }
-    
-
-    
-    
     
     
     [Serializable]
@@ -61,23 +49,18 @@ public class attackDelegation : NetworkBehaviour
     {
         public attackDelegation f;
         public float currentTime;
-        public GameObject attackMarker;
+        
         public float attackAbSRange;
         public List<GameObject> listOfAttacks;
         public bool isAttacking;
         public void performAttack()
         {
-            currentTime = 0;
+            
             foreach (GameObject attack in listOfAttacks)
             {
                 attack.SetActive(true);
             }
             isAttacking = true;
-            while (isAttacking)
-            {
-                isAttacking = attackMarker.activeInHierarchy;
-                currentTime += Time.deltaTime;
-            }
         }
         public void cancelAttack()
         {
@@ -86,7 +69,6 @@ public class attackDelegation : NetworkBehaviour
                 attack.SetActive(false);
             }
             isAttacking = false;
-            
         }
     }
     

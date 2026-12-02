@@ -29,6 +29,7 @@ public class wolfStateMachine : StateManagerM<wolfStateMachine.wolfStates>
     
     
     [SerializeField] public attackDelegation attackD;
+    public attackDelegation.attackContext slash;
 
     [NonSerialized] public HashSet<GameObject> playerList = new HashSet<GameObject>();
   
@@ -70,6 +71,7 @@ public class wolfStateMachine : StateManagerM<wolfStateMachine.wolfStates>
         navAgent.updatePosition = false;
         navAgent.updateRotation = false;
         spawnPoint = transform.position;
+        slash = attackD.attackContexts[0];
     }
 
     public override void OnNetworkSpawn()
@@ -153,7 +155,7 @@ public abstract class wolfBaseState : BasedStateM<wolfStateMachine.wolfStates>
     public readonly int patrolPositions;
     public readonly Vector2 spawnPoint;
     public readonly float chaseSpeed;
-    public readonly attackDelegation attackD;
+    public readonly attackDelegation.attackContext slash;
     //public readonly SpriteRenderer stateVisual;
 
     public wolfBaseState(wolfStateMachine context, wolfStateMachine.wolfStates stateKey) : base(stateKey)
@@ -170,7 +172,7 @@ public abstract class wolfBaseState : BasedStateM<wolfStateMachine.wolfStates>
         patrolRadius = context.patrolRadius;
         patrolSpeed = context.patrolSpeed;
         spawnPoint = context.spawnPoint;
-        attackD = context.attackD;
+        slash = context.slash;
         chaseSpeed = context.chaseSpeed;
         
     }

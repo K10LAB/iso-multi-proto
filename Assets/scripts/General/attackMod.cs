@@ -19,7 +19,7 @@ public class attackMod : NetworkBehaviour
     public float trackingTime;
     
     public GameObject playerFocus;
-    public GameObject attackProj;
+    //public GameObject attackProj;
 
     //[SerializeField] public GameObject visTell;
     public SpriteRenderer visMask;
@@ -30,7 +30,7 @@ public class attackMod : NetworkBehaviour
 
     public float trackSpeed;
     
-    public float[] attackIntervals;
+    //public float[] attackIntervals;
     public int currentAttackInt;
 
     public enum Shape
@@ -119,7 +119,7 @@ public class attackMod : NetworkBehaviour
         float scaleY = visMask.transform.localScale.y;
         visMask.transform.localScale = new Vector2(Mathf.Max(scaleX,time), Mathf.Max(scaleY,time));
         float posY = visMask.transform.localPosition.y;
-        visMask.transform.localPosition = new Vector2(0, Mathf.Min(0,posY+time));
+        visMask.transform.localPosition = new Vector2(0, Mathf.Min(0,-1 + time));
         if (time < trackingTime)
         {
             if (spawnAtSourceOrPlayer)
@@ -130,6 +130,7 @@ public class attackMod : NetworkBehaviour
                 transform.position = Vector2.Lerp(transform.position, playerFocusChange().transform.position, trackSpeed * Time.deltaTime);
             }
         }
+        
         
         
 

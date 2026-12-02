@@ -17,33 +17,28 @@ public class wolfAttackState : wolfBaseState
 	public override void EnterState()
 	{
 		currentAttackTime = 0;
-		//attackD.Attack(0);
-		//
-		
+		slash.performAttack();
 	}
 
 	public override void UpdateState()
 	{
-		Debug.Log(attackD.isAttackActive(0));
-		
-		if(!attackD.isAttackActive(0))
+		if (slash.isAttacking)return;
+		currentAttackTime += Time.deltaTime;
+		foreach (GameObject proj in slash.listOfAttacks)
 		{
 			
-		}
-		
-		faceDirChange(closestPlayer().transform.position);
-		
+		}		
 	}
 
 	public override wolfStateMachine.wolfStates NextState()
 	{
 		
-		if(currentAttackTime>=5) return wolfStateMachine.wolfStates.Chase;
+		//if(currentAttackTime>=5) return wolfStateMachine.wolfStates.Chase;
 		return stateKey;
 	}
 
 	public override void ExitState()
 	{
-		//attackD.Cancel(0);
+		slash.cancelAttack();
 	}
 }

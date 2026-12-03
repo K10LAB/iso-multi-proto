@@ -52,6 +52,7 @@ public class attackDelegation : NetworkBehaviour
         
         public float attackAbSRange;
         public List<GameObject> listOfAttacks;
+        public List<float> attackTimes;
         public bool isAttacking;
         public void performAttack()
         {

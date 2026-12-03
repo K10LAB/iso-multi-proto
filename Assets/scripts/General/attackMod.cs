@@ -19,7 +19,7 @@ public class attackMod : NetworkBehaviour
     public float trackingTime;
     
     public GameObject playerFocus;
-    //public GameObject attackProj;
+    public GameObject attackProj;
 
     //[SerializeField] public GameObject visTell;
     public SpriteRenderer visMask;
@@ -31,6 +31,7 @@ public class attackMod : NetworkBehaviour
     public float trackSpeed;
     
     //public float[] attackIntervals;
+    public Vector2 spawnPoint;
     public int currentAttackInt;
 
     public enum Shape
@@ -78,6 +79,7 @@ public class attackMod : NetworkBehaviour
         if (spawnAtSourceOrPlayer)
         {
             transform.localPosition = spreadOfSpawn;
+            
         }
         else
         {
@@ -140,54 +142,20 @@ public class attackMod : NetworkBehaviour
 
 
 
-        /*
-        if (time < 1)
-        {
-            if (false)
-            {
-                if(time<trackingTime){
-                    
-                } 
-                transform.localPosition = transform.localRotation * Vector3.up * (visSprite.transform.localScale.y / 2f);
-                visMask.transform.localPosition = new Vector2(0, time-1);
-            }
-            else
-            {
-                if(time<trackingTime){
-                    transform.position = Vector2.Lerp(transform.position, closestPlayer().transform.position, trackSpeed * Time.deltaTime);
-                }
-                visMask.transform.localScale = new Vector2(time, time);
-            }
-        } else
-        {
-            visSprite.enabled = false;
-            visMask.enabled = false;
-            //spawnAttack();
-        }
-        public void spawnAttack()
-        {
-        if(currentAttackInt == attackIntervals.Length) {
-            gameObject.SetActive(false);
-            return;
-        }
-        float time = c.currentTime-timeBeforeAttack;
-        for (int i = 0; i<currentAttackInt; i++)
-        {
-            time -= attackIntervals[currentAttackInt];
-        }
-        if(time>=attackIntervals[currentAttackInt])
-        {
-            GameObject g = Instantiate(attackProj, spawnPoint, transform.rotation);
-            ProjectileMovement p = g.GetComponent<ProjectileMovement>();
-            p.range = transform.localScale.y;
-            p.source = c.f.source;
-            p.SetProjectileDirection(transform.rotation);
-            NetworkObject f = g.GetComponent<NetworkObject>();
-            f.Spawn();
-            currentAttackInt++;
-        }
-        }
-        */
+        
+    }
+    public void spawnAttack()
+    {
+        
+        GameObject g = Instantiate(attackProj, transform.position, transform.rotation);
+        ProjectileMovement p = g.GetComponent<ProjectileMovement>();
+        p.range = transform.localScale.y;
+        p.source = c.f.source;
+        p.SetProjectileDirection(transform.rotation);
+        NetworkObject f = g.GetComponent<NetworkObject>();
+        f.Spawn();
+        
+        
     }
 
     public GameObject closestPlayer()

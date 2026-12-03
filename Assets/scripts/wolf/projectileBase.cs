@@ -1,8 +1,9 @@
 using Unity.Services.Lobbies.Models;
 using UnityEngine;
+using Unity.Netcode;
 
 [RequireComponent(typeof(Rigidbody2D))]
-public class ProjectileMovement : MonoBehaviour
+public class ProjectileMovement : NetworkBehaviour
 {
     [SerializeField] public float speed = 10f;
     [SerializeField] public float range = 100f;
@@ -40,9 +41,6 @@ public class ProjectileMovement : MonoBehaviour
         if(!other.CompareTag("Player"))return;
         Debug.Log(other.name);
         Destroy(gameObject);
-        
-
-        
     }
 
     public void SetProjectileDirection(Quaternion _projectileDirection)

@@ -200,7 +200,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &6842575621316226657
 Transform:
   m_ObjectHideFlags: 0
@@ -246,22 +246,19 @@ MonoBehaviour:
   c:
     f: {fileID: 0}
     currentTime: 0
-    attackMarker: {fileID: 0}
     attackAbSRange: 0
     listOfAttacks: []
+    attackTimes: []
     isAttacking: 0
-  timeBeforeAttack: 3
+  timeBeforeAttack: 1
   timeBeforeTelegraph: 0
-  trackingTime: 0.9
+  trackingTime: 0.99
   playerFocus: {fileID: 0}
-  attackProj: {fileID: 156019803872882802, guid: d52cdc382d540044886c0fd279782d16, type: 3}
+  attackProj: {fileID: 2471685301584837837, guid: adf1a6913fa04e04d98852b8c3eeb282, type: 3}
   visMask: {fileID: 3853564401283093104}
   visSprite: {fileID: 2668099058245065619}
   trackSpeed: 10
-  attackIntervals:
-  - 0.1
-  - 0.1
-  - 0.1
+  spawnPoint: {x: 0, y: 0}
   currentAttackInt: 0
   spawnAtSourceOrPlayer: 1
   attackShape: 1
@@ -402,6 +399,13 @@ MonoBehaviour:
       MaxSecondsBetweenUpdates: 0
     m_InternalValue: 0
   attackD: {fileID: 7371701040956536971}
+  slash:
+    f: {fileID: 0}
+    currentTime: 0
+    attackAbSRange: 0
+    listOfAttacks: []
+    attackTimes: []
+    isAttacking: 0
   faceDir:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
@@ -492,12 +496,12 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   source: {fileID: 7018876420574353599}
   attackContexts:
-  - f: {fileID: 0}
+  - f: {fileID: 7371701040956536971}
     currentTime: 0
-    attackMarker: {fileID: 0}
-    attackAbSRange: 1
+    attackAbSRange: 0.5
     listOfAttacks:
-    - {fileID: 0}
+    - {fileID: 5750805850931295399}
+    attackTimes: []
     isAttacking: 0
 --- !u!61 &6363166999143857212
 BoxCollider2D:

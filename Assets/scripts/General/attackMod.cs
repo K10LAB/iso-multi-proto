@@ -6,31 +6,22 @@ using Unity.VisualScripting;
 using UnityEngine.UI;
 using Unity.Jobs;
 using UnityEngine.UIElements;
+using UnityEngine.Rendering;
+/*
 
-[System.Serializable]
-public class attackMod : NetworkBehaviour
+[Serializable]
+public class attackMod
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    
+    public GameObject playerFocus;
+    public GameObject visMask;
+    public GameObject visSprite;
+    public GameObject controlPoint;
     public attackDelegation.attackContext c;
-
     public float timeBeforeAttack;
     public float timeBeforeTelegraph;
     public float trackingTime;
     
-    public GameObject playerFocus;
-    public GameObject attackProj;
-
-    //[SerializeField] public GameObject visTell;
-    public SpriteRenderer visMask;
-    public SpriteRenderer visSprite;
-    //public Sprite teleSprite;
-
-    //public Vector2 spawnPoint;
-
     public float trackSpeed;
-    
-    //public float[] attackIntervals;
     public Vector2 spawnPoint;
     public int currentAttackInt;
 
@@ -55,11 +46,10 @@ public class attackMod : NetworkBehaviour
 
    
     public float spreadSpawn;
-    public void OnEnable()
+    public void OnActive()
     {
-        visSprite.enabled = true;
-        visMask.enabled = true;
-        transform.localRotation = Quaternion.Euler(0, 0, -faceDirChange(playerFocusChange().transform.position));
+        
+        controlPoint.transform.localRotation = Quaternion.Euler(0, 0, -faceDirChange(playerFocusChange().transform.position));
         switch (attackShape)
         {
             case Shape.Aoe:
@@ -78,13 +68,13 @@ public class attackMod : NetworkBehaviour
         Vector2 spreadOfSpawn = Random.insideUnitCircle * spreadSpawn;
         if (spawnAtSourceOrPlayer)
         {
-            transform.localPosition = spreadOfSpawn;
+            controlPoint.transform.localPosition = spreadOfSpawn;
             
         }
         else
         {
-            transform.position = spreadOfSpawn;
-            transform.position += playerFocus.transform.position;
+            controlPoint.transform.position = spreadOfSpawn;
+            controlPoint.transform.position += playerFocus.transform.position;
         }
         
         currentAttackInt = 0;
@@ -110,12 +100,12 @@ public class attackMod : NetworkBehaviour
 
    
 
-    public void Update()
+    public void onUpdate()
     {
         float time = Mathf.Max(0, (c.currentTime-timeBeforeTelegraph)/timeBeforeAttack);
         if (time >= 1)
         {
-            gameObject.SetActive(false);
+            controlPoint.gameObject.SetActive(false);
         }
         float scaleX = visMask.transform.localScale.x;
         float scaleY = visMask.transform.localScale.y;
@@ -126,45 +116,36 @@ public class attackMod : NetworkBehaviour
         {
             if (spawnAtSourceOrPlayer)
             {
-                transform.rotation = Quaternion.Lerp(transform.rotation, Quaternion.Euler(0, 0, -faceDirChange(playerFocusChange().transform.position)), trackSpeed * Time.deltaTime);
+                controlPoint.transform.rotation = Quaternion.Lerp(controlPoint.transform.rotation, Quaternion.Euler(0, 0, -faceDirChange(playerFocusChange().transform.position)), trackSpeed * Time.deltaTime);
             } else
             {
-                transform.position = Vector2.Lerp(transform.position, playerFocusChange().transform.position, trackSpeed * Time.deltaTime);
+                controlPoint.transform.position = Vector2.Lerp(controlPoint.transform.position, playerFocusChange().transform.position, trackSpeed * Time.deltaTime);
             }
         }
         
-        
-        
-
-        
-
-
-
-
-
-        
     }
+    /*
     public void spawnAttack()
     {
-        
-        GameObject g = Instantiate(attackProj, transform.position, transform.rotation);
+
+        GameObject g = Instantiate(attackProj, controlPoint.transform.position, controlPoint.transform.rotation);
         ProjectileMovement p = g.GetComponent<ProjectileMovement>();
-        p.range = transform.localScale.y;
+        p.range = controlPoint.transform.localScale.y;
         p.source = c.f.source;
-        p.SetProjectileDirection(transform.rotation);
+        p.SetProjectileDirection(controlPoint.transform.rotation);
         NetworkObject f = g.GetComponent<NetworkObject>();
         f.Spawn();
-        
-        
     }
+    
 
     public GameObject closestPlayer()
     {
+
         if(c.f.playerList.Count !=0){
             float closeDistance = float.MaxValue;
             foreach (GameObject player in c.f.playerList)
             {
-                float distanceToPlayer = Vector2.Distance(transform.position, player.transform.position);
+                float distanceToPlayer = Vector2.Distance(controlPoint.transform.position, player.transform.position);
                 if (distanceToPlayer <= closeDistance)
                 {
                     playerFocus = player;
@@ -173,28 +154,19 @@ public class attackMod : NetworkBehaviour
             }
         }
         return playerFocus;
+        
     }
 
     public float faceDirChange(Vector2 flatDir)
     {
         
-        flatDir -= new Vector2(transform.position.x, transform.position.y);
+        flatDir -= new Vector2(controlPoint.transform.position.x, controlPoint.transform.position.y);
         float mathDir = Mathf.Atan2(flatDir.x, flatDir.y) * Mathf.Rad2Deg;
         if (mathDir < 0)
         {
             return 360f + mathDir;
         } else return mathDir;
     }
-    
-    
-    
-
-    
-    
-
-
-
-    
-
-    
+        
 }
+*/

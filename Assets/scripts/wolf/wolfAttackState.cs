@@ -26,10 +26,9 @@ public class wolfAttackState : wolfBaseState
 		if (slash.isAttacking)return;
 		if (currentAttackTime == 0)
 		{
-			foreach (GameObject tele in slash.listOfAttacks)
+			foreach (attackDelegation.attackMod tele in slash.listOfAttacks)
 			{
-				attackMod t = tele.GetComponent<attackMod>();
-				t.spawnAttack();
+				//tele.spawnAttack();
 			}
 		}
 		currentAttackTime += Time.deltaTime;

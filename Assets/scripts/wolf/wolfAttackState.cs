@@ -18,7 +18,7 @@ public class wolfAttackState : wolfBaseState
 	public override void EnterState()
 	{
 		currentAttackTime = 0;
-		slash.performAttack();
+		slash.performTelegraph();
 	}
 
 	public override void UpdateState()
@@ -26,10 +26,8 @@ public class wolfAttackState : wolfBaseState
 		if (slash.isAttacking)return;
 		if (currentAttackTime == 0)
 		{
-			foreach (attackDelegation.attackMod tele in slash.listOfAttacks)
-			{
-				//tele.spawnAttack();
-			}
+
+			slash.performAttack();
 		}
 		currentAttackTime += Time.deltaTime;
 		
@@ -46,6 +44,6 @@ public class wolfAttackState : wolfBaseState
 
 	public override void ExitState()
 	{
-		slash.cancelAttack();
+		slash.cancelTelegraph();
 	}
 }

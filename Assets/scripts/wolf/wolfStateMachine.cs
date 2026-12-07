@@ -29,7 +29,7 @@ public class wolfStateMachine : StateManagerM<wolfStateMachine.wolfStates>
     
     
     [SerializeField] public attackDelegation attackD;
-    public attackDelegation.attackContext slash;
+    public attackContext slash;
 
     [NonSerialized] public HashSet<GameObject> playerList = new HashSet<GameObject>();
   
@@ -155,7 +155,7 @@ public abstract class wolfBaseState : BasedStateM<wolfStateMachine.wolfStates>
     public readonly int patrolPositions;
     public readonly Vector2 spawnPoint;
     public readonly float chaseSpeed;
-    public readonly attackDelegation.attackContext slash;
+    public readonly attackContext slash;
     //public readonly SpriteRenderer stateVisual;
 
     public wolfBaseState(wolfStateMachine context, wolfStateMachine.wolfStates stateKey) : base(stateKey)
@@ -176,6 +176,7 @@ public abstract class wolfBaseState : BasedStateM<wolfStateMachine.wolfStates>
         chaseSpeed = context.chaseSpeed;
         
     }
+    
     
 
     public virtual void faceDirChange(Vector2 flatDir)

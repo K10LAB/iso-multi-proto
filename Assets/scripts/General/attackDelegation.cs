@@ -42,7 +42,7 @@ public class attackDelegation : NetworkBehaviour
             else i.currentTime = 0;
         }
     }
-    
+
 
 
 
@@ -51,7 +51,7 @@ public class attackDelegation : NetworkBehaviour
 [Serializable]
 public class attackContext
 {
-    [NonSerialized]public attackDelegation f;
+    [NonSerialized] public attackDelegation f;
     public float currentTime;
 
     public float attackAbSRange;
@@ -68,11 +68,12 @@ public class attackContext
         }
         isAttacking = true;
     }
-    public void performAttack(){
+    public void performAttack()
+    {
         foreach (attackMod tele in listOfAttacks)
-		{
-			tele.performAttack();
-		}
+        {
+            tele.performAttack();
+        }
     }
     public void cancelTelegraph()
     {
@@ -82,7 +83,7 @@ public class attackContext
             {
                 attack.controlPoint.SetActive(false);
             }
-            
+
         }
         isAttacking = false;
     }
@@ -110,7 +111,7 @@ public class attackMod
     public GameObject attackProj;
     public GameObject controlPoint;
     public bool unInterruptable;
-    
+
     [NonSerialized] public attackContext c;
     public float timeBeforeAttack;
     public float timeBeforeTelegraph;
@@ -126,6 +127,7 @@ public class attackMod
 
 
     public Target attackTarget;
+
 
 
     public float spreadSpawn;
@@ -148,20 +150,26 @@ public class attackMod
                 visMask.transform.localPosition = Vector2.zero;
                 break;
         }
-
+        if(controlPoint == null)return;
+        
+        
         Vector2 spreadOfSpawn = UnityEngine.Random.insideUnitCircle * spreadSpawn;
         if (spawnAtSourceOrPlayer)
         {
-            controlPoint.transform.localPosition = spreadOfSpawn;
+            controlPoint.transform.SetParent(c.f.gameObject.transform);
+            controlPoint.transform.localPosition = spawnPoint + spreadOfSpawn;
             controlPoint.transform.localRotation = Quaternion.Euler(0, 0, -faceDirChange(playerFocusChange().transform.position));
         }
         else
         {
+            controlPoint.transform.SetParent(null);
             controlPoint.transform.position = spreadOfSpawn;
-            controlPoint.transform.position += playerFocus.transform.position;
+            controlPoint.transform.position += playerFocusChange().transform.position;
         }
-
         
+
+
+
     }
 
     public GameObject playerFocusChange()
@@ -193,11 +201,11 @@ public class attackMod
         float scaleX = visMask.transform.localScale.x;
         float scaleY = visMask.transform.localScale.y;
         visMask.transform.localScale = new Vector2(Mathf.Max(scaleX, time), Mathf.Max(scaleY, time));
-        float posY = visMask.transform.localPosition.y;
         visMask.transform.localPosition = new Vector2(0, Mathf.Min(0, -1 + time));
+        if(controlPoint == null)return;
         if (time < trackingTime)
         {
-            if (spawnAtSourceOrPlayer)
+            if (attackShape != Shape.Aoe)
             {
                 controlPoint.transform.rotation = Quaternion.Lerp(controlPoint.transform.rotation, Quaternion.Euler(0, 0, -faceDirChange(playerFocus.transform.position)), trackSpeed * Time.deltaTime);
             }
@@ -223,9 +231,9 @@ public class attackMod
         NetworkObject f = g.GetComponent<NetworkObject>();
         f.Spawn();
     }
-    
-    
-    
+
+
+
 
 
     public GameObject closestPlayer(GameObject j)
@@ -248,7 +256,7 @@ public class attackMod
     }
     public GameObject farthestPlayer(GameObject j)
     {
-        
+
         if (c.f.playerList.Count != 0)
         {
             float farthestDistance = 0f;

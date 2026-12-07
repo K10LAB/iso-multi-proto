@@ -19,7 +19,7 @@ public class wolfChaseState : wolfBaseState
         if(distCheck()<slash.attackAbSRange) return wolfStateMachine.wolfStates.Attack;
         
         
-		return stateKey;	
+		return stateKey;
 	}
 	public override void EnterState()
     {

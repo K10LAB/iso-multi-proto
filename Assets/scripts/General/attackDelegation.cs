@@ -31,13 +31,15 @@ public class attackDelegation : NetworkBehaviour
         {
             if (i.isAttacking)
             {
+                bool attackCheck = false;
                 i.currentTime += Time.deltaTime;
                 foreach (attackMod j in i.listOfAttacks)
                 {
                     j.onUpdate();
-                    if (j.controlPoint.activeSelf) break;
-                    i.isAttacking = false;
+                    if(j.controlPoint.activeSelf)attackCheck = true;
                 }
+                i.isAttacking = attackCheck;
+
             }
             else i.currentTime = 0;
         }
@@ -79,11 +81,9 @@ public class attackContext
     {
         foreach (attackMod attack in listOfAttacks)
         {
-            if (!attack.unInterruptable)
-            {
-                attack.controlPoint.SetActive(false);
-            }
-
+            
+            attack.controlPoint.SetActive(false);
+            
         }
         isAttacking = false;
     }
@@ -119,8 +119,6 @@ public class attackMod
 
     public float trackSpeed;
     public Vector2 spawnPoint;
-    //public int currentAttackInt;
-
 
     public bool spawnAtSourceOrPlayer;
     public Shape attackShape;
@@ -150,21 +148,19 @@ public class attackMod
                 visMask.transform.localPosition = Vector2.zero;
                 break;
         }
-        if(controlPoint == null)return;
+        
         
         
         Vector2 spreadOfSpawn = UnityEngine.Random.insideUnitCircle * spreadSpawn;
         if (spawnAtSourceOrPlayer)
         {
-            controlPoint.transform.SetParent(c.f.gameObject.transform);
-            controlPoint.transform.localPosition = spawnPoint + spreadOfSpawn;
-            controlPoint.transform.localRotation = Quaternion.Euler(0, 0, -faceDirChange(playerFocusChange().transform.position));
+            //controlPoint.transform.localPosition = spawnPoint + spreadOfSpawn;
+            ///controlPoint.transform.localRotation = Quaternion.Euler(0, 0, -faceDirChange(playerFocusChange().transform.position));
         }
         else
         {
-            controlPoint.transform.SetParent(null);
-            controlPoint.transform.position = spreadOfSpawn;
-            controlPoint.transform.position += playerFocusChange().transform.position;
+            //controlPoint.transform.position = spreadOfSpawn;
+            //controlPoint.transform.position += playerFocusChange().transform.position;
         }
         
 
@@ -221,20 +217,15 @@ public class attackMod
         if (attackShape == Shape.Melee)
         {
 
-            return;
+            //return;
         }
         GameObject g = UnityEngine.GameObject.Instantiate(attackProj, controlPoint.transform.position, controlPoint.transform.rotation);
         ProjectileMovement p = g.GetComponent<ProjectileMovement>();
         p.range = controlPoint.transform.localScale.y;
-        //p.source = c.f.source;
         p.SetProjectileDirection(controlPoint.transform.rotation);
         NetworkObject f = g.GetComponent<NetworkObject>();
         f.Spawn();
     }
-
-
-
-
 
     public GameObject closestPlayer(GameObject j)
     {

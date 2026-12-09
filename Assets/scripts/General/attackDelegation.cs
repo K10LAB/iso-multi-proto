@@ -2,6 +2,7 @@ using Unity.Netcode;
 using UnityEngine;
 using System.Collections.Generic;
 using System;
+using Unity.VisualScripting;
 
 public class attackDelegation : NetworkBehaviour
 {
@@ -14,11 +15,12 @@ public class attackDelegation : NetworkBehaviour
     [SerializeField] public List<attackContext> attackContexts = new List<attackContext>();
 
     //[SerializeField]public attackContext currentContext;
-    public void Start()
+    public void Awake()
     {
         foreach (attackContext i in attackContexts)
         {
             i.f = this;
+            i.currentTime = -i.coolDown;
             foreach (attackMod j in i.listOfAttacks)
             {
                 j.c = i;
@@ -29,19 +31,22 @@ public class attackDelegation : NetworkBehaviour
     {
         foreach (attackContext i in attackContexts)
         {
+            if (i.currentTime < 0)
+            {
+                i.currentTime += Time.deltaTime;
+                return;
+            }
             if (i.isAttacking)
             {
-                bool attackCheck = false;
                 i.currentTime += Time.deltaTime;
+                bool attackCheck = false;
                 foreach (attackMod j in i.listOfAttacks)
                 {
                     j.onUpdate();
                     if(j.controlPoint.activeSelf)attackCheck = true;
                 }
                 i.isAttacking = attackCheck;
-
             }
-            else i.currentTime = 0;
         }
     }
 
@@ -55,6 +60,8 @@ public class attackContext
 {
     [NonSerialized] public attackDelegation f;
     public float currentTime;
+    
+    public float coolDown;
 
     public float attackAbSRange;
     public List<attackMod> listOfAttacks;
@@ -111,6 +118,7 @@ public class attackMod
     public GameObject attackProj;
     public GameObject controlPoint;
     public bool unInterruptable;
+    public bool setPlace;
 
     [NonSerialized] public attackContext c;
     public float timeBeforeAttack;
@@ -121,19 +129,17 @@ public class attackMod
     public Vector2 spawnPoint;
 
     public bool spawnAtSourceOrPlayer;
-    public Shape attackShape;
+    public Shape telegraphShape;
 
 
-    public Target attackTarget;
+    public Target telegraphTarget;
 
 
 
     public float spreadSpawn;
     public void OnActive()
     {
-
-        
-        switch (attackShape)
+        switch (telegraphShape)
         {
             case Shape.Aoe:
                 visMask.transform.localScale = Vector2.zero;
@@ -149,28 +155,25 @@ public class attackMod
                 break;
         }
         
-        
-        
         Vector2 spreadOfSpawn = UnityEngine.Random.insideUnitCircle * spreadSpawn;
         if (spawnAtSourceOrPlayer)
         {
-            //controlPoint.transform.localPosition = spawnPoint + spreadOfSpawn;
-            ///controlPoint.transform.localRotation = Quaternion.Euler(0, 0, -faceDirChange(playerFocusChange().transform.position));
+            controlPoint.transform.SetParent(c.f.source.transform);
+            controlPoint.transform.localPosition = spawnPoint + spreadOfSpawn;
+            if(!setPlace)controlPoint.transform.localRotation = Quaternion.Euler(0, 0, -faceDirChange(playerFocusChange().transform.position));
         }
         else
         {
-            //controlPoint.transform.position = spreadOfSpawn;
-            //controlPoint.transform.position += playerFocusChange().transform.position;
+            controlPoint.transform.SetParent(null);
+            controlPoint.transform.position = spreadOfSpawn + spawnPoint;
+            controlPoint.transform.position += c.f.source.transform.position;
+            if(!setPlace)controlPoint.transform.position += playerFocusChange().transform.position;
         }
-        
-
-
-
     }
 
     public GameObject playerFocusChange()
     {
-        switch (attackTarget)
+        switch (telegraphTarget)
         {
             case Target.Cycles:
                 break;
@@ -192,7 +195,8 @@ public class attackMod
         float time = Mathf.Max(0, (c.currentTime - timeBeforeTelegraph) / timeBeforeAttack);
         if (time >= 1)
         {
-            controlPoint.gameObject.SetActive(false);
+            performAttack();
+            controlPoint.SetActive(false);
         }
         float scaleX = visMask.transform.localScale.x;
         float scaleY = visMask.transform.localScale.y;
@@ -201,7 +205,7 @@ public class attackMod
         if(controlPoint == null)return;
         if (time < trackingTime)
         {
-            if (attackShape != Shape.Aoe)
+            if (telegraphShape != Shape.Aoe)
             {
                 controlPoint.transform.rotation = Quaternion.Lerp(controlPoint.transform.rotation, Quaternion.Euler(0, 0, -faceDirChange(playerFocus.transform.position)), trackSpeed * Time.deltaTime);
             }
@@ -210,14 +214,15 @@ public class attackMod
                 controlPoint.transform.position = Vector2.Lerp(controlPoint.transform.position, playerFocus.transform.position, trackSpeed * Time.deltaTime);
             }
         }
+        
 
     }
     public void performAttack()
     {
-        if (attackShape == Shape.Melee)
+        if (attackProj.scene.IsValid())
         {
-
-            //return;
+            attackProj.SetActive(true);
+            return;
         }
         GameObject g = UnityEngine.GameObject.Instantiate(attackProj, controlPoint.transform.position, controlPoint.transform.rotation);
         ProjectileMovement p = g.GetComponent<ProjectileMovement>();
@@ -226,6 +231,7 @@ public class attackMod
         NetworkObject f = g.GetComponent<NetworkObject>();
         f.Spawn();
     }
+    
 
     public GameObject closestPlayer(GameObject j)
     {

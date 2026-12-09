@@ -3,6 +3,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using System;
 using Unity.VisualScripting;
+using UnityEngine.UIElements;
 
 public class attackDelegation : NetworkBehaviour
 {
@@ -20,7 +21,7 @@ public class attackDelegation : NetworkBehaviour
         foreach (attackContext i in attackContexts)
         {
             i.f = this;
-            i.currentTime = -i.coolDown;
+            //i.currentTime = -i.coolDown;
             foreach (attackMod j in i.listOfAttacks)
             {
                 j.c = i;
@@ -34,9 +35,7 @@ public class attackDelegation : NetworkBehaviour
             if (i.currentTime < 0)
             {
                 i.currentTime += Time.deltaTime;
-                return;
-            }
-            if (i.isAttacking)
+            }else if (i.isAttacking)
             {
                 i.currentTime += Time.deltaTime;
                 bool attackCheck = false;
@@ -45,8 +44,13 @@ public class attackDelegation : NetworkBehaviour
                     j.onUpdate();
                     if(j.controlPoint.activeSelf)attackCheck = true;
                 }
+                if (!attackCheck)
+                {
+                    i.currentTime = -i.coolDown;
+                }
                 i.isAttacking = attackCheck;
-            }
+        
+            } else i.currentTime = 0;
         }
     }
 
@@ -114,8 +118,9 @@ public enum Shape
 public class attackMod
 {
     public GameObject playerFocus;
-    public GameObject visMask;
+    private GameObject visMask;
     public GameObject attackProj;
+    public GameObject pivotPoint;
     public GameObject controlPoint;
     public bool unInterruptable;
     public bool setPlace;
@@ -139,6 +144,8 @@ public class attackMod
     public float spreadSpawn;
     public void OnActive()
     {
+        if(pivotPoint==null)pivotPoint = controlPoint;
+        visMask = controlPoint.transform.GetChild(0).GetChild(0).gameObject;
         switch (telegraphShape)
         {
             case Shape.Aoe:
@@ -158,20 +165,21 @@ public class attackMod
         Vector2 spreadOfSpawn = UnityEngine.Random.insideUnitCircle * spreadSpawn;
         if (spawnAtSourceOrPlayer)
         {
-            controlPoint.transform.SetParent(c.f.source.transform);
-            controlPoint.transform.localPosition = spawnPoint + spreadOfSpawn;
-            if(!setPlace)controlPoint.transform.localRotation = Quaternion.Euler(0, 0, -faceDirChange(playerFocusChange().transform.position));
+            pivotPoint.transform.SetParent(c.f.source.transform);
+            pivotPoint.transform.localPosition = spawnPoint + spreadOfSpawn;
+            if(!setPlace)controlPoint.transform.localRotation = Quaternion.Euler(0, 0, -faceDirChange(playerFocuss().transform.position));
         }
         else
         {
-            controlPoint.transform.SetParent(null);
-            controlPoint.transform.position = spreadOfSpawn + spawnPoint;
-            controlPoint.transform.position += c.f.source.transform.position;
-            if(!setPlace)controlPoint.transform.position += playerFocusChange().transform.position;
+            pivotPoint.transform.SetParent(null);
+            pivotPoint.transform.position = spreadOfSpawn + spawnPoint;
+            pivotPoint.transform.position += c.f.source.transform.position;
+            if(!setPlace)controlPoint.transform.position += playerFocuss().transform.position;
         }
+        
     }
 
-    public GameObject playerFocusChange()
+    public GameObject playerFocuss()
     {
         switch (telegraphTarget)
         {
@@ -191,7 +199,7 @@ public class attackMod
 
     public void onUpdate()
     {
-        playerFocus = playerFocusChange();
+        //playerFocus = playerFocusChange();
         float time = Mathf.Max(0, (c.currentTime - timeBeforeTelegraph) / timeBeforeAttack);
         if (time >= 1)
         {
@@ -202,16 +210,16 @@ public class attackMod
         float scaleY = visMask.transform.localScale.y;
         visMask.transform.localScale = new Vector2(Mathf.Max(scaleX, time), Mathf.Max(scaleY, time));
         visMask.transform.localPosition = new Vector2(0, Mathf.Min(0, -1 + time));
-        if(controlPoint == null)return;
+        
         if (time < trackingTime)
         {
             if (telegraphShape != Shape.Aoe)
             {
-                controlPoint.transform.rotation = Quaternion.Lerp(controlPoint.transform.rotation, Quaternion.Euler(0, 0, -faceDirChange(playerFocus.transform.position)), trackSpeed * Time.deltaTime);
+                pivotPoint.transform.rotation = Quaternion.Lerp(pivotPoint.transform.rotation, Quaternion.Euler(0, 0, -faceDirChange(playerFocuss().transform.position)), trackSpeed * Time.deltaTime);
             }
             else
             {
-                controlPoint.transform.position = Vector2.Lerp(controlPoint.transform.position, playerFocus.transform.position, trackSpeed * Time.deltaTime);
+                pivotPoint.transform.position = Vector2.Lerp(pivotPoint.transform.position, playerFocuss().transform.position, trackSpeed * Time.deltaTime);
             }
         }
         
@@ -241,7 +249,7 @@ public class attackMod
             float closeDistance = float.MaxValue;
             foreach (GameObject player in c.f.playerList)
             {
-                float distanceToPlayer = Vector2.Distance(controlPoint.transform.position, player.transform.position);
+                float distanceToPlayer = Vector2.Distance(pivotPoint.transform.position, player.transform.position);
                 if (distanceToPlayer <= closeDistance)
                 {
                     j = player;
@@ -259,7 +267,7 @@ public class attackMod
             float farthestDistance = 0f;
             foreach (GameObject player in c.f.playerList)
             {
-                float distanceToPlayer = Vector2.Distance(controlPoint.transform.position, player.transform.position);
+                float distanceToPlayer = Vector2.Distance(pivotPoint.transform.position, player.transform.position);
                 if (distanceToPlayer >= farthestDistance)
                 {
                     j = player;
@@ -273,7 +281,7 @@ public class attackMod
     public float faceDirChange(Vector2 flatDir)
     {
 
-        flatDir -= new Vector2(controlPoint.transform.position.x, controlPoint.transform.position.y);
+        flatDir -= new Vector2(pivotPoint.transform.position.x, pivotPoint.transform.position.y);
         float mathDir = Mathf.Atan2(flatDir.x, flatDir.y) * Mathf.Rad2Deg;
         if (mathDir < 0)
         {

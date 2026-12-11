@@ -20,6 +20,7 @@ public class relayManager : MonoBehaviour
     [SerializeField]private TextMeshProUGUI joinText;
     [SerializeField]private TMP_InputField relayInput;
     [SerializeField]private GameObject menuScreen;
+    [SerializeField] public Canvas gameScreen;
     [SerializeField]private GameObject loadingScreen;
     
     //[SerializeField]private Canvas gameCanvas;

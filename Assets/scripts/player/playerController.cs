@@ -14,6 +14,8 @@ public class playerController : NetworkBehaviour
     [SerializeField] private float moveSpeed;
     [SerializeField] private float wsKeys;
     [SerializeField] private float adKeys;
+
+    [SerializeField] public relayManager rM;
     
     [SerializeField] public Vector3 velEularReading;
 
@@ -23,6 +25,7 @@ public class playerController : NetworkBehaviour
     void Start()
     {
         if(!IsOwner) return;
+        rM.gameScreen.worldCamera  = transform.GetChild(1).GetComponent<Camera>();
         transform.position = Vector2.zero;
         playerCT = GetComponent<Rigidbody2D>();
         //playerVis = gameObject.GetComponent<facingCamVis>();

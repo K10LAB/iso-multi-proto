@@ -19,8 +19,9 @@ public class relayManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     [SerializeField]private TextMeshProUGUI joinText;
     [SerializeField]private TMP_InputField relayInput;
-    [SerializeField]private GameObject menuScreen;
-    [SerializeField] public Canvas gameScreen;
+    [SerializeField]private GameObject startUI;
+    [SerializeField]private GameObject gameUI;
+    [SerializeField] public GameObject gameScreen;
     [SerializeField]private GameObject loadingScreen;
     
     //[SerializeField]private Canvas gameCanvas;
@@ -54,13 +55,16 @@ public class relayManager : MonoBehaviour
     {
         
         
-        menuScreen.SetActive(false);
+        startUI.SetActive(false);
+        gameUI.SetActive(true);
+        
         loadingScreen.SetActive(true);
         //loadingScreen.enabled = true;
         string joinCode = "Join Code:" + await startHost();
         joinText.text = joinCode;
         loadingScreen.SetActive(false);
         
+        gameScreen.SetActive(true);
         
         
     }
@@ -69,14 +73,15 @@ public class relayManager : MonoBehaviour
     public async void joinRelay()
     {
         
-        menuScreen.SetActive(false);
+        startUI.SetActive(false);
+        gameUI.SetActive(true);
         loadingScreen.SetActive(true);
         await startClient(relayInput.text);
         loadingScreen.SetActive(false);
         joinText.text = "Join Code:" + relayInput.text;
         
-        //loadingScreen.enabled = false;
-        //gameCanvas.enabled = true;
+        gameScreen.SetActive(true);
+        
     }
 
     
@@ -84,9 +89,9 @@ public class relayManager : MonoBehaviour
     public async void shutdownRelay()
     {
         
-        //gameCanvas.enabled = false;
-        //loadingScreen.enabled = true;
+        
         loadingScreen.SetActive(true);
+        
 
         joinText.text = "";
         if(NetworkManager.Singleton.IsClient){
@@ -96,8 +101,10 @@ public class relayManager : MonoBehaviour
             NetworkManager.Singleton.Shutdown();
         }
         loadingScreen.SetActive(false);
-        menuScreen.SetActive(true);
-        //loadingScreen.enabled = false;
+        gameUI.SetActive(false);
+        gameScreen.SetActive(false);
+        startUI.SetActive(true);
+        
         
         
     }

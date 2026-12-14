@@ -118,12 +118,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2821451087132053058}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8088705343512304414}
+  m_Father: {fileID: 8890847481403945973}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &5371252568625251725
 Camera:
@@ -238,7 +238,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8890847481403945973
 Transform:
   m_ObjectHideFlags: 0
@@ -251,7 +251,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: -1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 4199577871196520502}
   m_Father: {fileID: 8088705343512304414}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &1411473485498867963
@@ -368,6 +369,7 @@ GameObject:
   - component: {fileID: 8088705343512304414}
   - component: {fileID: 3977598785299421319}
   - component: {fileID: 2653118439820563349}
+  - component: {fileID: 7677196023808853802}
   - component: {fileID: -3603717627758588634}
   - component: {fileID: 6185071836363937532}
   - component: {fileID: -2713670126628386458}
@@ -393,7 +395,6 @@ Transform:
   m_Children:
   - {fileID: 2520906027215679382}
   - {fileID: 8890847481403945973}
-  - {fileID: 4199577871196520502}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &3977598785299421319
@@ -408,7 +409,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3310661678
+  GlobalObjectIdHash: 1356263662
   InScenePlacedSourceGlobalObjectIdHash: 1356263662
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -441,7 +442,6 @@ MonoBehaviour:
   moveSpeed: 2
   wsKeys: 0
   adKeys: 0
-  rM: {fileID: 0}
   velEularReading: {x: 0, y: 0, z: 0}
   playerVis: {fileID: 4799711962285020768}
   spriteList:
@@ -450,6 +450,24 @@ MonoBehaviour:
   - {fileID: -1919831310, guid: e17edc8d05eeaea4da6e0918aadaf3e3, type: 3}
   - {fileID: 1164078119, guid: e17edc8d05eeaea4da6e0918aadaf3e3, type: 3}
   - {fileID: 680453916, guid: e17edc8d05eeaea4da6e0918aadaf3e3, type: 3}
+--- !u!114 &7677196023808853802
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6305298293468871697}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39e2549d63bf1c149942c2e92d2556a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::cameraController
+  ShowTopMostFoldoutHeaderGroup: 1
+  camMain: {fileID: 1411473485498867963}
+  camTele: {fileID: 5371252568625251725}
+  camRot: {x: 0, y: 0, z: 0, w: 0}
+  maxFollowDistance: 0
+  mouseZoom: 1
 --- !u!114 &-3603717627758588634
 MonoBehaviour:
   m_ObjectHideFlags: 0

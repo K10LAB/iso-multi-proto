@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6552935135658596020}
   - component: {fileID: 1136924920937603723}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: mask
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -91,52 +91,6 @@ SpriteMask:
   m_IsCustomRangeActive: 0
   m_SpriteSortPoint: 0
   m_MaskSource: 0
---- !u!1 &546615988892185908
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 5322359863757242185}
-  - component: {fileID: 6034645198508813265}
-  m_Layer: 0
-  m_Name: Slash (1)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &5322359863757242185
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 546615988892185908}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.039, y: -0.48060003, z: 0}
-  m_LocalScale: {x: 0.2, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 3075157934593764610}
-  m_Father: {fileID: 1576834715047508435}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!210 &6034645198508813265
-SortingGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 546615988892185908}
-  m_Enabled: 1
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_SortAtRoot: 0
-  m_Sort3DAs2D: 0
 --- !u!1 &1084206747385426720
 GameObject:
   m_ObjectHideFlags: 0
@@ -164,8 +118,8 @@ Transform:
   m_GameObject: {fileID: 1084206747385426720}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.5, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0.00000002794, y: 0.37946, z: 0}
+  m_LocalScale: {x: 1, y: 0.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1056633742596794863}
@@ -221,7 +175,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 1
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.5188679, g: 0, b: 0, a: 0.74509805}
+  m_Color: {r: 0.5188679, g: 0, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -300,7 +254,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3033578727658093221}
   - component: {fileID: 1678012988847240494}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: slash (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -316,8 +270,8 @@ Transform:
   m_GameObject: {fileID: 1582968005746216278}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 0.08715578, w: 0.9961947}
-  m_LocalPosition: {x: -0.07620001, y: -0.49660003, z: 0}
-  m_LocalScale: {x: 0.20000006, y: 1, z: 1}
+  m_LocalPosition: {x: -0.15, y: -0.011, z: 0}
+  m_LocalScale: {x: 0.2, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4861727622019597481}
@@ -420,7 +374,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 1
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.5188679, g: 0, b: 0, a: 0.74509805}
+  m_Color: {r: 0.5188679, g: 0, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -571,7 +525,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 1
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 1, g: 0, b: 0, a: 0.74509805}
+  m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -591,7 +545,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7813064058375541118}
   - component: {fileID: 6640973507075240111}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: slash (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -607,8 +561,8 @@ Transform:
   m_GameObject: {fileID: 3273549403267066026}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0.08715578, w: 0.9961947}
-  m_LocalPosition: {x: 0.15980005, y: -0.49660003, z: 0}
-  m_LocalScale: {x: 0.20000006, y: 1, z: 1}
+  m_LocalPosition: {x: 0.15, y: -0.011, z: 0}
+  m_LocalScale: {x: 0.20000006, y: 0.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7950608356995027904}
@@ -709,7 +663,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 1
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 1, g: 0, b: 0, a: 0.74509805}
+  m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -801,7 +755,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 1
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 1, g: 0, b: 0, a: 0.74509805}
+  m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -828,7 +782,7 @@ GameObject:
   - component: {fileID: 955891204386835357}
   - component: {fileID: 7371701040956536971}
   - component: {fileID: 6363166999143857212}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: wolf
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -866,7 +820,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 4133303127
+  GlobalObjectIdHash: 3344384992
   InScenePlacedSourceGlobalObjectIdHash: 4133303127
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -1041,56 +995,55 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::attackDelegation
   ShowTopMostFoldoutHeaderGroup: 1
-  source: {fileID: 7018876420574353599}
   attackContexts:
   - currentTime: 0
     coolDown: 0
     attackAbSRange: 0.5
     listOfAttacks:
     - playerFocus: {fileID: 0}
+      source: {fileID: 7018876420574353599}
       attackProj: {fileID: 2471685301584837837, guid: adf1a6913fa04e04d98852b8c3eeb282, type: 3}
-      pivotPoint: {fileID: 0}
-      controlPoint: {fileID: 546615988892185908}
+      controlPoint: {fileID: 7863646339644495085}
       unInterruptable: 0
-      setPlace: 0
+      setPlace: 1
       timeBeforeAttack: 4
       timeBeforeTelegraph: 0
       trackingTime: 1
       trackSpeed: 10
       spawnPoint: {x: 0, y: 0}
       spawnAtSourceOrPlayer: 1
-      telegraphShape: 0
-      telegraphTarget: 0
+      telegraphShape: 1
+      telegraphTarget: 1
       spreadSpawn: 0
     - playerFocus: {fileID: 0}
+      source: {fileID: 7863646339644495085}
       attackProj: {fileID: 2471685301584837837, guid: adf1a6913fa04e04d98852b8c3eeb282, type: 3}
-      pivotPoint: {fileID: 0}
       controlPoint: {fileID: 1582968005746216278}
-      unInterruptable: 0
-      setPlace: 0
+      unInterruptable: 1
+      setPlace: 1
       timeBeforeAttack: 4
       timeBeforeTelegraph: 0
       trackingTime: 0
       trackSpeed: 10
-      spawnPoint: {x: 0, y: 0}
+      spawnPoint: {x: -0.15, y: -0.011}
       spawnAtSourceOrPlayer: 1
-      telegraphShape: 0
-      telegraphTarget: 0
+      telegraphShape: 1
+      telegraphTarget: 1
       spreadSpawn: 0
     - playerFocus: {fileID: 0}
+      source: {fileID: 7863646339644495085}
       attackProj: {fileID: 2471685301584837837, guid: adf1a6913fa04e04d98852b8c3eeb282, type: 3}
-      pivotPoint: {fileID: 0}
       controlPoint: {fileID: 3273549403267066026}
       unInterruptable: 0
-      setPlace: 0
+      setPlace: 1
       timeBeforeAttack: 4
       timeBeforeTelegraph: 0
       trackingTime: 0
       trackSpeed: 10
-      spawnPoint: {x: 0, y: 0}
+      spawnPoint: {x: 0.15, y: -0.011}
       spawnAtSourceOrPlayer: 1
-      telegraphShape: 0
-      telegraphTarget: 0
+      telegraphShape: 1
+      telegraphTarget: 1
       spreadSpawn: 0
     attackTimes: []
     isAttacking: 0
@@ -1150,7 +1103,7 @@ GameObject:
   m_Component:
   - component: {fileID: 410065313026568332}
   - component: {fileID: 5455273945305868803}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: detectSign
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1242,13 +1195,13 @@ GameObject:
   m_Component:
   - component: {fileID: 1576834715047508435}
   - component: {fileID: 929499195677768104}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Slash
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1576834715047508435
 Transform:
   m_ObjectHideFlags: 0
@@ -1258,11 +1211,11 @@ Transform:
   m_GameObject: {fileID: 7863646339644495085}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.041800022, y: 0.48060003, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5322359863757242185}
+  - {fileID: 3075157934593764610}
   - {fileID: 7813064058375541118}
   - {fileID: 3033578727658093221}
   m_Father: {fileID: 2614283679058524813}
@@ -1289,7 +1242,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8162198803715822889}
   - component: {fileID: 4728884541593971672}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: detect
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1336,7 +1289,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5214127559089147004}
   - component: {fileID: 2737967442647620639}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Circle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1447,11 +1400,11 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0.5, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.2, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2232701565007936117}
-  m_Father: {fileID: 5322359863757242185}
+  m_Father: {fileID: 1576834715047508435}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &2668099058245065619
 SpriteRenderer:
@@ -1503,7 +1456,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 1
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.5188679, g: 0, b: 0, a: 0.74509805}
+  m_Color: {r: 0.5176471, g: 0, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -1597,7 +1550,7 @@ GameObject:
   - component: {fileID: 1954049227307757186}
   - component: {fileID: 2083741811115986965}
   - component: {fileID: 4270867914601423925}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: wolfVis
   m_TagString: Untagged
   m_Icon: {fileID: 0}

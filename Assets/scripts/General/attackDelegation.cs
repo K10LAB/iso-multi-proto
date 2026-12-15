@@ -167,14 +167,14 @@ public class attackMod
         {
             pivotPoint.transform.SetParent(c.f.source.transform);
             pivotPoint.transform.localPosition = spawnPoint + spreadOfSpawn;
-            if(!setPlace)controlPoint.transform.localRotation = Quaternion.Euler(0, 0, -faceDirChange(playerFocuss().transform.position));
+            if(!setPlace)pivotPoint.transform.localRotation = Quaternion.Euler(0, 0, -faceDirChange(playerFocuss().transform.position));
         }
         else
         {
             pivotPoint.transform.SetParent(null);
             pivotPoint.transform.position = spreadOfSpawn + spawnPoint;
             pivotPoint.transform.position += c.f.source.transform.position;
-            if(!setPlace)controlPoint.transform.position += playerFocuss().transform.position;
+            if(!setPlace)pivotPoint.transform.position += playerFocuss().transform.position;
         }
         
     }
@@ -186,9 +186,11 @@ public class attackMod
             case Target.Cycles:
                 break;
             case Target.Closest:
-                return closestPlayer(playerFocus);
+                return playerFocus = closestPlayer(playerFocus);
+                
             case Target.Farthest:
-                break;
+                return playerFocus = farthestPlayer(playerFocus);
+                
             case Target.Lowest:
                 break;
         }
